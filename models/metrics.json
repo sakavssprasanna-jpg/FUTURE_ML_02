@@ -1,0 +1,198 @@
+{
+  "category": {
+    "best_model": "Logistic Regression",
+    "accuracy": 0.2101534828807556,
+    "classes": [
+      "Billing inquiry",
+      "Cancellation request",
+      "Product inquiry",
+      "Refund request",
+      "Technical issue"
+    ],
+    "confusion_matrix": [
+      [
+        62,
+        62,
+        59,
+        76,
+        68
+      ],
+      [
+        60,
+        66,
+        68,
+        79,
+        66
+      ],
+      [
+        57,
+        61,
+        71,
+        64,
+        75
+      ],
+      [
+        73,
+        66,
+        69,
+        69,
+        74
+      ],
+      [
+        49,
+        74,
+        67,
+        71,
+        88
+      ]
+    ],
+    "classification_report": {
+      "Billing inquiry": {
+        "precision": 0.2059800664451827,
+        "recall": 0.18960244648318042,
+        "f1-score": 0.19745222929936307,
+        "support": 327.0
+      },
+      "Cancellation request": {
+        "precision": 0.2006079027355623,
+        "recall": 0.19469026548672566,
+        "f1-score": 0.19760479041916168,
+        "support": 339.0
+      },
+      "Product inquiry": {
+        "precision": 0.2125748502994012,
+        "recall": 0.21646341463414634,
+        "f1-score": 0.21450151057401812,
+        "support": 328.0
+      },
+      "Refund request": {
+        "precision": 0.19220055710306408,
+        "recall": 0.19658119658119658,
+        "f1-score": 0.19436619718309858,
+        "support": 351.0
+      },
+      "Technical issue": {
+        "precision": 0.2371967654986523,
+        "recall": 0.2521489971346705,
+        "f1-score": 0.24444444444444444,
+        "support": 349.0
+      },
+      "accuracy": 0.2101534828807556,
+      "macro avg": {
+        "precision": 0.2097120284163725,
+        "recall": 0.20989726406398387,
+        "f1-score": 0.20967383438401715,
+        "support": 1694.0
+      },
+      "weighted avg": {
+        "precision": 0.20975807458992865,
+        "recall": 0.2101534828807556,
+        "f1-score": 0.2098258823634263,
+        "support": 1694.0
+      }
+    },
+    "model_comparisons": {
+      "Logistic Regression": {
+        "accuracy": 0.2101534828807556,
+        "train_time": 0.3170769214630127
+      },
+      "Multinomial Naive Bayes": {
+        "accuracy": 0.2101534828807556,
+        "train_time": 0.007591962814331055
+      },
+      "Random Forest": {
+        "accuracy": 0.19834710743801653,
+        "train_time": 0.1892697811126709
+      }
+    }
+  },
+  "priority": {
+    "best_model": "Logistic Regression",
+    "accuracy": 0.256198347107438,
+    "classes": [
+      "Critical",
+      "High",
+      "Low",
+      "Medium"
+    ],
+    "confusion_matrix": [
+      [
+        100,
+        97,
+        110,
+        119
+      ],
+      [
+        96,
+        107,
+        97,
+        117
+      ],
+      [
+        120,
+        84,
+        98,
+        111
+      ],
+      [
+        112,
+        105,
+        92,
+        129
+      ]
+    ],
+    "classification_report": {
+      "Critical": {
+        "precision": 0.2336448598130841,
+        "recall": 0.2347417840375587,
+        "f1-score": 0.234192037470726,
+        "support": 426.0
+      },
+      "High": {
+        "precision": 0.272264631043257,
+        "recall": 0.2565947242206235,
+        "f1-score": 0.2641975308641975,
+        "support": 417.0
+      },
+      "Low": {
+        "precision": 0.24685138539042822,
+        "recall": 0.23728813559322035,
+        "f1-score": 0.2419753086419753,
+        "support": 413.0
+      },
+      "Medium": {
+        "precision": 0.2710084033613445,
+        "recall": 0.2945205479452055,
+        "f1-score": 0.28227571115973743,
+        "support": 438.0
+      },
+      "accuracy": 0.256198347107438,
+      "macro avg": {
+        "precision": 0.2559423199020284,
+        "recall": 0.25578629794915203,
+        "f1-score": 0.25566014703415907,
+        "support": 1694.0
+      },
+      "weighted avg": {
+        "precision": 0.25603209224553,
+        "recall": 0.256198347107438,
+        "f1-score": 0.25590834845926824,
+        "support": 1694.0
+      }
+    },
+    "model_comparisons": {
+      "Logistic Regression": {
+        "accuracy": 0.256198347107438,
+        "train_time": 0.1827080249786377
+      },
+      "Multinomial Naive Bayes": {
+        "accuracy": 0.256198347107438,
+        "train_time": 0.0058460235595703125
+      },
+      "Random Forest": {
+        "accuracy": 0.25442739079102716,
+        "train_time": 0.14139056205749512
+      }
+    }
+  }
+}

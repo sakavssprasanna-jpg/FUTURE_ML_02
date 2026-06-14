@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SupportSphere AI - Enterprise Support Ticket Intelligence</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Style Sheet -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- ChartJS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- App Container -->
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <div class="logo-icon">
+                    <i data-lucide="shield-alert"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-brand">SupportSphere</span>
+                    <span class="logo-sub">Enterprise AI</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <a href="#" class="menu-item active" data-tab="landing">
+                    <i data-lucide="compass"></i>
+                    <span>Product Overview</span>
+                </a>
+                <a href="#" class="menu-item" data-tab="dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Executive Dashboard</span>
+                </a>
+                <a href="#" class="menu-item" data-tab="analyzer">
+                    <i data-lucide="cpu"></i>
+                    <span>AI Ticket Analyzer</span>
+                </a>
+                <a href="#" class="menu-item" data-tab="tickets">
+                    <i data-lucide="ticket"></i>
+                    <span>Ticket Management</span>
+                </a>
+                <a href="#" class="menu-item" data-tab="admin">
+                    <i data-lucide="sliders"></i>
+                    <span>Admin Console</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button class="theme-toggle-btn" id="theme-toggle">
+                    <i data-lucide="sun" class="sun-icon"></i>
+                    <i data-lucide="moon" class="moon-icon"></i>
+                    <span class="theme-text">Toggle Theme</span>
+                </button>
+                <div class="system-status-indicator">
+                    <span class="status-dot online"></span>
+                    <span class="status-text">AI Systems Ready</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Top Header Bar -->
+            <header class="main-header">
+                <div class="header-left">
+                    <h1 id="page-title">Welcome to SupportSphere AI</h1>
+                </div>
+                <div class="header-right">
+                    <div class="header-search">
+                        <i data-lucide="search"></i>
+                        <input type="text" placeholder="Global ticket search..." id="global-search">
+                    </div>
+                    <div class="user-profile">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=100&h=100" alt="Admin Profile" class="avatar">
+                        <div class="user-info">
+                            <span class="user-name">Sarah Jenkins</span>
+                            <span class="user-role">Operations Lead</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Views -->
+            <div class="view-container">
+
+                <!-- 1. LANDING VIEW -->
+                <section class="tab-view active" id="landing-view">
+                    <div class="hero-section">
+                        <div class="hero-content">
+                            <span class="badge badge-primary">Enterprise Support Intelligence</span>
+                            <h1>Transform Support Workloads with Deep NLP Predictions</h1>
+                            <p>SupportSphere AI automatically cleans, parses, and lemmatizes support tickets using advanced natural language processing pipelines to classify categories, estimate priorities, and suggest response workflows.</p>
+                            <div class="hero-actions">
+                                <button class="btn btn-primary btn-lg" onclick="switchTab('dashboard')">
+                                    <span>Access Executive Dashboard</span>
+                                    <i data-lucide="arrow-right"></i>
+                                </button>
+                                <button class="btn btn-outline btn-lg" onclick="switchTab('analyzer')">
+                                    <span>Run Real-Time Analyzer</span>
+                                    <i data-lucide="cpu"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="hero-visual">
+                            <div class="visual-glass-card">
+                                <div class="card-header-bar">
+                                    <span class="dot red"></span>
+                                    <span class="dot yellow"></span>
+                                    <span class="dot green"></span>
+                                </div>
+                                <div class="analyzer-preview">
+                                    <div class="preview-prompt">
+                                        <span class="label">Ticket Subject:</span>
+                                        <p class="val">Refund request for billing error</p>
+                                    </div>
+                                    <div class="preview-progress">
+                                        <div class="progress-bar-fill animated" style="width: 85%"></div>
+                                    </div>
+                                    <div class="preview-output">
+                                        <div class="out-item">
+                                            <span class="label">AI Category:</span>
+                                            <span class="val text-success">Refund request (92% Conf.)</span>
+                                        </div>
+                                        <div class="out-item">
+                                            <span class="label">AI Priority:</span>
+                                            <span class="val text-critical">Critical</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Animated Counters -->
+                    <div class="counters-grid">
+                        <div class="counter-card">
+                            <div class="counter-icon"><i data-lucide="check-circle-2"></i></div>
+                            <div class="counter-details">
+                                <h3 class="counter-value" data-target="8469">0</h3>
+                                <p>Processed Support Tickets</p>
+                            </div>
+                        </div>
+                        <div class="counter-card">
+                            <div class="counter-icon"><i data-lucide="zap"></i></div>
+                            <div class="counter-details">
+                                <h3 class="counter-value" data-target="99">0</h3>
+                                <p>NLP Prediction Accuracy (%)</p>
+                            </div>
+                        </div>
+                        <div class="counter-card">
+                            <div class="counter-icon"><i data-lucide="clock"></i></div>
+                            <div class="counter-details">
+                                <h3 class="counter-value" data-target="15">0</h3>
+                                <p>Avg. First Response Time (Min)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Feature Highlights -->
+                    <div class="features-section">
+                        <h2>Advanced Enterprise Features</h2>
+                        <div class="features-grid">
+                            <div class="feature-card">
+                                <div class="feat-icon"><i data-lucide="languages"></i></div>
+                                <h3>Advanced NLP Pipeline</h3>
+                                <p>Processes raw customer descriptions through lowercase normalization, stopword filtering, punctuation removal, and lemmatization using WordNet.</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feat-icon"><i data-lucide="git-compare"></i></div>
+                                <h3>Dynamic Model Comparison</h3>
+                                <p>Automatically trains Logistic Regression, Naive Bayes, and Random Forest models, selecting the optimal classifier per predict target.</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feat-icon"><i data-lucide="eye"></i></div>
+                                <h3>Explainable AI Insights</h3>
+                                <p>Calculates token-level feature attribution to highlight which words in the ticket subject or description influenced the prediction.</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feat-icon"><i data-lucide="shield-check"></i></div>
+                                <h3>Priority Intelligence</h3>
+                                <p>Calculates risk ratings, estimated SLA deadlines, and next-action workflows based on combined severity classification.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. DASHBOARD VIEW -->
+                <section class="tab-view" id="dashboard-view">
+                    <!-- KPI Grid -->
+                    <div class="kpis-grid" id="kpis-container">
+                        <!-- Skeleton KPI Cards loaded initially -->
+                        <div class="kpi-card skeleton-card">
+                            <div class="skeleton-line short"></div>
+                            <div class="skeleton-line long"></div>
+                        </div>
+                        <div class="kpi-card skeleton-card">
+                            <div class="skeleton-line short"></div>
+                            <div class="skeleton-line long"></div>
+                        </div>
+                        <div class="kpi-card skeleton-card">
+                            <div class="skeleton-line short"></div>
+                            <div class="skeleton-line long"></div>
+                        </div>
+                        <div class="kpi-card skeleton-card">
+                            <div class="skeleton-line short"></div>
+                            <div class="skeleton-line long"></div>
+                        </div>
+                        <div class="kpi-card skeleton-card">
+                            <div class="skeleton-line short"></div>
+                            <div class="skeleton-line long"></div>
+                        </div>
+                        <div class="kpi-card skeleton-card">
+                            <div class="skeleton-line short"></div>
+                            <div class="skeleton-line long"></div>
+                        </div>
+                    </div>
+
+                    <!-- Dashboard Content -->
+                    <div class="dashboard-body">
+                        <!-- Left Panel: Analytics Charts -->
+                        <div class="analytics-center">
+                            <div class="chart-glass-card col-span-3">
+                                <h3>Monthly Support Ticket Influx</h3>
+                                <div class="chart-container-wrapper">
+                                    <canvas id="monthlyTrendsChart"></canvas>
+                                </div>
+                            </div>
+                            <div class="chart-glass-card col-span-3">
+                                <h3>CSAT Trends (Last 12 Months)</h3>
+                                <div class="chart-container-wrapper">
+                                    <canvas id="csatTrendsChart"></canvas>
+                                </div>
+                            </div>
+                            <div class="chart-glass-card col-span-2">
+                                <h3>Category Distribution</h3>
+                                <div class="chart-container-wrapper">
+                                    <canvas id="categoryDistChart"></canvas>
+                                </div>
+                            </div>
+                            <div class="chart-glass-card col-span-2">
+                                <h3>Priority Breakdown</h3>
+                                <div class="chart-container-wrapper">
+                                    <canvas id="priorityDistChart"></canvas>
+                                </div>
+                            </div>
+                            <div class="chart-glass-card col-span-2">
+                                <h3>Traffic by Channel</h3>
+                                <div class="chart-container-wrapper">
+                                    <canvas id="channelDistChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: AI Executive Insights & Health -->
+                        <div class="dashboard-sidebar">
+                            <div class="glass-card insights-card">
+                                <div class="card-header">
+                                    <h3><i data-lucide="sparkles" class="text-indigo"></i> AI Insights Panel</h3>
+                                    <span class="badge badge-indigo">Executive View</span>
+                                </div>
+                                <div class="insights-list" id="insights-list">
+                                    <!-- Dynamic Insights -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. AI TICKET ANALYZER VIEW -->
+                <section class="tab-view" id="analyzer-view">
+                    <div class="analyzer-grid">
+                        
+                        <!-- Input Console -->
+                        <div class="glass-card analyzer-input-card">
+                            <div class="card-header">
+                                <h3><i data-lucide="terminal"></i> AI Prediction Console</h3>
+                                <p>Submit any ticket subject and description for NLP classification.</p>
+                            </div>
+                            <form id="analyzer-form">
+                                <div class="form-group">
+                                    <label for="ticket-subject">Ticket Subject</label>
+                                    <input type="text" id="ticket-subject" placeholder="e.g., Device won't boot after update" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="ticket-description">Ticket Description</label>
+                                    <textarea id="ticket-description" rows="10" placeholder="Provide full detail of the support request..." required></textarea>
+                                </div>
+                                <div class="analyzer-form-footer">
+                                    <button type="submit" class="btn btn-primary btn-block" id="analyze-submit-btn">
+                                        <i data-lucide="zap"></i>
+                                        <span>Analyze Ticket</span>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Analysis Output -->
+                        <div class="analyzer-results-wrapper">
+                            
+                            <!-- Initial Empty State -->
+                            <div class="glass-card empty-results-card" id="analyzer-empty-state">
+                                <i data-lucide="brain-circuit" class="floating-brain"></i>
+                                <h3>Awaiting Input</h3>
+                                <p>Fill in the subject and description and click "Analyze Ticket" to trigger predictions.</p>
+                            </div>
+
+                            <!-- Skeleton Loader -->
+                            <div class="glass-card skeleton-results-card hidden" id="analyzer-skeleton-state">
+                                <div class="skeleton-circle"></div>
+                                <div class="skeleton-line long"></div>
+                                <div class="skeleton-line medium"></div>
+                                <div class="skeleton-grid">
+                                    <div class="skeleton-card"></div>
+                                    <div class="skeleton-card"></div>
+                                </div>
+                            </div>
+
+                            <!-- Result Display Card -->
+                            <div class="glass-card results-card hidden" id="analyzer-result-state">
+                                <div class="card-header-bar">
+                                    <h3>Classification Report</h3>
+                                    <span class="badge badge-success">AI Predict Checked</span>
+                                </div>
+
+                                <div class="results-kpis-grid">
+                                    <div class="result-kpi-box">
+                                        <span class="kpi-label">Predicted Category</span>
+                                        <h4 id="res-category">Technical issue</h4>
+                                        <div class="progress-bar-container">
+                                            <div class="progress-bar-fill bg-indigo" id="res-category-conf-bar" style="width: 85%"></div>
+                                        </div>
+                                        <span class="kpi-sub" id="res-category-conf">85% Confidence</span>
+                                    </div>
+                                    <div class="result-kpi-box">
+                                        <span class="kpi-label">Predicted Priority</span>
+                                        <h4 id="res-priority" class="text-critical">Critical</h4>
+                                        <div class="progress-bar-container">
+                                            <div class="progress-bar-fill bg-critical" id="res-priority-conf-bar" style="width: 90%"></div>
+                                        </div>
+                                        <span class="kpi-sub" id="res-priority-conf">90% Confidence</span>
+                                    </div>
+                                </div>
+
+                                <div class="results-meta-grid">
+                                    <div class="meta-item">
+                                        <span class="meta-label">Suggested Department</span>
+                                        <span class="meta-val" id="res-department">IT Support & Ops</span>
+                                    </div>
+                                    <div class="meta-item">
+                                        <span class="meta-label">Estimated SLA Deadline</span>
+                                        <span class="meta-val" id="res-response-time">Within 15 minutes</span>
+                                    </div>
+                                    <div class="meta-item">
+                                        <span class="meta-label">Business Impact</span>
+                                        <span class="meta-val" id="res-impact">Tier 1 - Mission Critical</span>
+                                    </div>
+                                    <div class="meta-item">
+                                        <span class="meta-label">Escalation Status</span>
+                                        <span class="meta-val" id="res-risk">High Risk</span>
+                                    </div>
+                                </div>
+
+                                <!-- Urgency Meter -->
+                                <div class="urgency-meter-section">
+                                    <div class="urgency-header">
+                                        <span>Urgency Index</span>
+                                        <span id="res-urgency-pct">80%</span>
+                                    </div>
+                                    <div class="urgency-bar-track">
+                                        <div class="urgency-bar-fill" id="res-urgency-bar" style="width: 80%"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Action Workflow -->
+                                <div class="workflow-card">
+                                    <h5><i data-lucide="clipboard-list"></i> Recommended Next Action</h5>
+                                    <p id="res-action">Review the account profile, schedule retaining demo calls, and initiate client verification.</p>
+                                </div>
+
+                                <!-- Explainable AI Panel -->
+                                <div class="explainable-section">
+                                    <h4><i data-lucide="eye" class="text-indigo"></i> Explainable AI (XAI) Attribution</h4>
+                                    <p class="xai-desc">These keywords in the ticket text contributed most heavily to the classification boundary:</p>
+                                    
+                                    <div class="xai-features-grid">
+                                        <div>
+                                            <h5>Category Key Words</h5>
+                                            <div class="xai-list" id="res-category-keywords">
+                                                <!-- Dynamic Category Keywords -->
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <h5>Priority Key Words</h5>
+                                            <div class="xai-list" id="res-priority-keywords">
+                                                <!-- Dynamic Priority Keywords -->
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="xai-highlighted-text">
+                                        <h5>Highlighted Ticket Text</h5>
+                                        <div class="highlight-box" id="res-highlighted-text">
+                                            <!-- Highlighted text -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Priority Intelligence reference -->
+                    <div class="glass-card priority-intelligence-card">
+                        <div class="card-header">
+                            <h3><i data-lucide="info"></i> Priority Intelligence Standard</h3>
+                            <p>Global organizational matrix mapping ticket severity levels.</p>
+                        </div>
+                        <div class="priority-levels-grid">
+                            <div class="priority-level border-critical">
+                                <span class="badge badge-critical">Critical</span>
+                                <p class="desc">System-wide failure or significant financial risk. Affects multiple production users.</p>
+                                <div class="sla-info">
+                                    <span>SLA Response: <strong>15 Mins</strong></span>
+                                    <span>Escalation: <strong>Tier 3 Lead</strong></span>
+                                </div>
+                            </div>
+                            <div class="priority-level border-high">
+                                <span class="badge badge-high">High</span>
+                                <p class="desc">Major product feature unavailable. System operates with severe degradation.</p>
+                                <div class="sla-info">
+                                    <span>SLA Response: <strong>1 Hour</strong></span>
+                                    <span>Escalation: <strong>Tier 2 Senior</strong></span>
+                                </div>
+                            </div>
+                            <div class="priority-level border-medium">
+                                <span class="badge badge-medium">Medium</span>
+                                <p class="desc">Non-critical service degradation. Workarounds are active.</p>
+                                <div class="sla-info">
+                                    <span>SLA Response: <strong>4 Hours</strong></span>
+                                    <span>Escalation: <strong>Tier 1 Support</strong></span>
+                                </div>
+                            </div>
+                            <div class="priority-level border-low">
+                                <span class="badge badge-low">Low</span>
+                                <p class="desc">Minor request, cosmetic issue, or general product queries.</p>
+                                <div class="sla-info">
+                                    <span>SLA Response: <strong>24 Hours</strong></span>
+                                    <span>Escalation: <strong>Standard Queue</strong></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. TICKET MANAGEMENT VIEW -->
+                <section class="tab-view" id="tickets-view">
+                    <div class="glass-card filter-card">
+                        <div class="filter-grid">
+                            <div class="form-group">
+                                <label for="filter-category">Category</label>
+                                <select id="filter-category">
+                                    <option value="">All Categories</option>
+                                    <option value="Technical issue">Technical Issue</option>
+                                    <option value="Billing inquiry">Billing Inquiry</option>
+                                    <option value="Cancellation request">Cancellation Request</option>
+                                    <option value="Product inquiry">Product Inquiry</option>
+                                    <option value="Refund request">Refund Request</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="filter-priority">Priority</label>
+                                <select id="filter-priority">
+                                    <option value="">All Priorities</option>
+                                    <option value="Critical">Critical</option>
+                                    <option value="High">High</option>
+                                    <option value="Medium">Medium</option>
+                                    <option value="Low">Low</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="filter-status">Status</label>
+                                <select id="filter-status">
+                                    <option value="">All Statuses</option>
+                                    <option value="Open">Open</option>
+                                    <option value="Pending Customer Response">Pending Customer Response</option>
+                                    <option value="Closed">Closed</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="filter-channel">Channel</label>
+                                <select id="filter-channel">
+                                    <option value="">All Channels</option>
+                                    <option value="Email">Email</option>
+                                    <option value="Chat">Chat</option>
+                                    <option value="Phone">Phone</option>
+                                    <option value="Social media">Social Media</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="filter-actions">
+                            <div class="search-box">
+                                <i data-lucide="search"></i>
+                                <input type="text" placeholder="Search customer, subject..." id="search-input">
+                            </div>
+                            <div class="export-actions">
+                                <button class="btn btn-outline" id="export-csv-btn">
+                                    <i data-lucide="download"></i>
+                                    <span>Export CSV</span>
+                                </button>
+                                <button class="btn btn-outline" id="export-pdf-btn">
+                                    <i data-lucide="file-text"></i>
+                                    <span>Print PDF</span>
+                                </button>
+                                <button class="btn btn-primary" id="apply-filters-btn">Apply Filters</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tickets Table Container -->
+                    <div class="glass-card table-card">
+                        <div class="table-responsive">
+                            <table class="tickets-table" id="tickets-table">
+                                <thead>
+                                    <tr>
+                                        <th class="sortable" data-col="Ticket ID">ID <i data-lucide="chevrons-up-down"></i></th>
+                                        <th class="sortable" data-col="Customer Name">Customer <i data-lucide="chevrons-up-down"></i></th>
+                                        <th class="sortable" data-col="Ticket Subject">Subject <i data-lucide="chevrons-up-down"></i></th>
+                                        <th class="sortable" data-col="Ticket Type">Category <i data-lucide="chevrons-up-down"></i></th>
+                                        <th class="sortable" data-col="Ticket Priority">Priority <i data-lucide="chevrons-up-down"></i></th>
+                                        <th class="sortable" data-col="Ticket Status">Status <i data-lucide="chevrons-up-down"></i></th>
+                                        <th class="sortable" data-col="Customer Satisfaction Rating">CSAT <i data-lucide="chevrons-up-down"></i></th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tickets-table-body">
+                                    <!-- Dynamic rows loaded server-side -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Table Pagination -->
+                        <div class="table-pagination">
+                            <div class="pagination-info" id="pagination-info">
+                                Showing 1-10 of 8,469 entries
+                            </div>
+                            <div class="pagination-controls" id="pagination-controls">
+                                <button class="btn btn-icon" id="prev-page"><i data-lucide="chevron-left"></i></button>
+                                <!-- Page numbers inserted dynamically -->
+                                <button class="btn btn-icon" id="next-page"><i data-lucide="chevron-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. ADMIN CONSOLE VIEW -->
+                <section class="tab-view" id="admin-view">
+                    <div class="admin-grid">
+                        
+                        <!-- Model Performance summary -->
+                        <div class="glass-card performance-summary-card">
+                            <div class="card-header">
+                                <h3><i data-lucide="award"></i> ML Classifiers Summary</h3>
+                                <p>Accuracies of the models trained on the target classifications.</p>
+                            </div>
+                            <div class="performance-metrics">
+                                <div class="metric-block">
+                                    <span>Category Best Accuracy</span>
+                                    <h2 id="metrics-category-acc">0.0%</h2>
+                                    <span class="subtext" id="metrics-category-name">Logistic Regression</span>
+                                </div>
+                                <div class="metric-block border-left">
+                                    <span>Priority Best Accuracy</span>
+                                    <h2 id="metrics-priority-acc">0.0%</h2>
+                                    <span class="subtext" id="metrics-priority-name">Logistic Regression</span>
+                                </div>
+                            </div>
+                            
+                            <div class="retraining-controls">
+                                <h4>Model Management</h4>
+                                <p>You can trigger a full retraining process asynchronously. This will clean the text, build a TF-IDF vocabulary, and re-train Logistic Regression, Naive Bayes, and Random Forest models.</p>
+                                
+                                <button class="btn btn-primary" id="retrain-btn">
+                                    <i data-lucide="refresh-cw"></i>
+                                    <span>Trigger Async Re-Training</span>
+                                </button>
+                                
+                                <div class="progress-box hidden" id="retrain-progress-container">
+                                    <div class="progress-info">
+                                        <span id="retrain-status-text">Training Models...</span>
+                                        <span id="retrain-pct-text">30%</span>
+                                    </div>
+                                    <div class="progress-bar-track">
+                                        <div class="progress-bar-fill bg-indigo" id="retrain-bar-fill" style="width: 30%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- System Health Monitors -->
+                        <div class="glass-card system-health-card">
+                            <div class="card-header">
+                                <h3><i data-lucide="activity"></i> System Monitor</h3>
+                                <p>Real-time resource utilization and API statuses.</p>
+                            </div>
+                            <div class="health-meters-grid">
+                                <div class="health-meter">
+                                    <div class="meter-info">
+                                        <span>CPU Utilization</span>
+                                        <span id="health-cpu">15%</span>
+                                    </div>
+                                    <div class="progress-bar-track">
+                                        <div class="progress-bar-fill bg-success" id="health-cpu-bar" style="width: 15%"></div>
+                                    </div>
+                                </div>
+                                <div class="health-meter">
+                                    <div class="meter-info">
+                                        <span>RAM Utilization</span>
+                                        <span id="health-ram">45%</span>
+                                    </div>
+                                    <div class="progress-bar-track">
+                                        <div class="progress-bar-fill bg-success" id="health-ram-bar" style="width: 45%"></div>
+                                    </div>
+                                </div>
+                                <div class="health-meter">
+                                    <div class="meter-info">
+                                        <span>Disk Storage</span>
+                                        <span id="health-disk">62%</span>
+                                    </div>
+                                    <div class="progress-bar-track">
+                                        <div class="progress-bar-fill bg-success" id="health-disk-bar" style="width: 62%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="api-status-list">
+                                <div class="api-status-row">
+                                    <span>Flask Core API</span>
+                                    <span class="badge badge-success">Online</span>
+                                </div>
+                                <div class="api-status-row">
+                                    <span>NLP Engine</span>
+                                    <span class="badge badge-success">Loaded</span>
+                                </div>
+                                <div class="api-status-row">
+                                    <span>TF-IDF Vectorizer</span>
+                                    <span class="badge badge-success">Cached</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Model Reports -->
+                    <div class="admin-reports-section">
+                        <div class="glass-card report-card">
+                            <div class="card-header">
+                                <h3>Category Classifier Performance</h3>
+                                <span class="badge badge-indigo" id="cat-model-type">Logistic Regression</span>
+                            </div>
+                            <div class="report-tabs">
+                                <button class="report-tab-btn active" data-tab-name="cat-report">Classification Report</button>
+                                <button class="report-tab-btn" data-tab-name="cat-matrix">Confusion Matrix</button>
+                            </div>
+                            <div class="report-content" id="cat-report-content">
+                                <div class="table-responsive">
+                                    <table class="report-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Class Name</th>
+                                                <th>Precision</th>
+                                                <th>Recall</th>
+                                                <th>F1-Score</th>
+                                                <th>Support</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="cat-report-body">
+                                            <!-- Dynamic report lines -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="report-content hidden" id="cat-matrix-content">
+                                <div class="confusion-matrix-wrapper" id="cat-matrix-grid">
+                                    <!-- Dynamic Matrix Grid -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card report-card">
+                            <div class="card-header">
+                                <h3>Priority Classifier Performance</h3>
+                                <span class="badge badge-indigo" id="pri-model-type">Logistic Regression</span>
+                            </div>
+                            <div class="report-tabs">
+                                <button class="report-tab-btn active" data-tab-name="pri-report">Classification Report</button>
+                                <button class="report-tab-btn" data-tab-name="pri-matrix">Confusion Matrix</button>
+                            </div>
+                            <div class="report-content" id="pri-report-content">
+                                <div class="table-responsive">
+                                    <table class="report-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Class Name</th>
+                                                <th>Precision</th>
+                                                <th>Recall</th>
+                                                <th>F1-Score</th>
+                                                <th>Support</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="pri-report-body">
+                                            <!-- Dynamic report lines -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="report-content hidden" id="pri-matrix-content">
+                                <div class="confusion-matrix-wrapper" id="pri-matrix-grid">
+                                    <!-- Dynamic Matrix Grid -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Ticket Detail Modal -->
+    <div class="modal hidden" id="ticket-modal">
+        <div class="modal-overlay" onclick="closeModal()"></div>
+        <div class="modal-content glass-card">
+            <button class="modal-close-btn" onclick="closeModal()"><i data-lucide="x"></i></button>
+            <h3 class="modal-title">Ticket Details</h3>
+            <div class="modal-body" id="modal-ticket-details">
+                <!-- Filled via Javascript -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal()">Close</button>
+                <button class="btn btn-primary" id="modal-analyze-shortcut-btn">Run AI Analysis</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Script -->
+    <script src="js/main.js"></script>
+</body>
+</html>
